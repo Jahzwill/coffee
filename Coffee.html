@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven Coffee - Services & More</title>
+  <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(to bottom, #F8EDE3, #E8D5B7); color: #4A4A4A; line-height: 1.6; }
+        nav { background: linear-gradient(135deg, #6F4E37, #8B4513); color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav li { margin: 0 1.5rem; }
+        nav a { color: white; text-decoration: none; font-weight: 600; transition: color 0.3s; padding: 0.5rem 1rem; border-radius: 20px; }
+        nav a:hover { background: rgba(255,255,255,0.2); }
+      .container {
+        width:auto;                /* Responsive width, prevents touching edges on mobile [1] */
+        max-width:fit-content;         /* Maximum width for desktop layouts [1] */
+        margin:auto;            /* Centers the container horizontally [2] */
+        padding-left:0;        /* Side padding for extra safety [1] */
+        padding-right: 0;
+        max-height: fit-content;
+        }
+        section { padding: 6rem 0; }
+        section:nth-child(even) { background: rgba(255,255,255,0.5); }
+        #hero { background-image: url('https://images.pexels.com/photos/35286841/pexels-photo-35286841.jpeg') ; min-height: 100vh; color: black; display: flex;  position: relative; overflow: hidden; }
+        h1, h2 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1rem; }
+        .btn { 
+            background: linear-gradient(135deg, #D2691E, #B8860B); color: white; padding: 1rem 2.5rem; border: none; border-radius: 50px; 
+            font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; 
+            box-shadow: 0 5px 15px rgba(210,105,30,0.4);
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(210,105,30,0.6); }
+        .btn:active { transform: scale(0.98); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .service-card { 
+            background: white; padding: 2.5rem 2rem; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+            transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .service-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: 0.6s; }
+        .service-card:hover::before { left: 100%; }
+        .service-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        @media (max-width: 768px) { nav ul { flex-direction: column; gap: 0.5rem; } }
+        .btn { position: relative; overflow: hidden; }
+        .btn::after {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.5); 
+            border-radius: 50%; transform: translate(-50%,-50%); transition: width 0.6s, height 0.6s;
+        }
+        .btn:active::after { width: 300px; height: 300px; }
+        
+        #menu {
+            background-image: url('https://images.pexels.com/photos/25686150/pexels-photo-25686150.jpeg');
+            background-size:cover; /* Ensures image covers the section */
+            background-position: center; /* Centers the image */
+            height: 500px; /* Set height as needed */
+            color: white; /* Text color for visibility */
+        }
+
+      #Menu {
+            background-image: url('https://images.pexels.com/photos/30519694/pexels-photo-30519694.jpeg');
+            background-size:cover; /* Ensures image covers the section */
+            background-position: center; /* Centers the image */
+            height: 500px; /* Set height as needed */
+            color: white; /* Text color for visibility */
+        }
+
+
+  </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#order">Order</a></li>
+        </ul>
+    </nav>
+
+
+    <section id="hero">
+        <div class="container">
+            <h1>Brew Haven Coffee</h1>
+            <p>Discover our wide range of services!</p>
+            <button class="btn" onclick="scrollTo('services')">Explore Services</button>
+        </div>
+    </section>
+    <section id="our-services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <!-- Services added in later stages -->
+            </div>
+        </div>
+    </section>
+    <section id="menu">
+        <div class="container">
+            <h2>Menu</h2>
+            <!-- Menu added later -->
+        </div>
+    </section>
+    <section id="order">
+        <div class="container">
+            <h2>Quick Order</h2>
+            <!-- Form added later -->
+        </div>
+    </section>
+
+
+ <section id="services">
+        <div class="services-grid">
+        <h3>Online Ordering</h3>
+        <p>Order your favorite brew instantly.</p>
+        <button class="btn" onclick="openModal('Order your coffee now!')">Order Now</button>
+    </div>
+    <div class="services-grid">
+        <h3>Bean Subscription</h3>
+        <p>Fresh beans delivered monthly.</p>
+        <button class="btn" onclick="openModal('Subscribe for $29/month!')">Subscribe</button>
+    </div>
+    <div class="services-grid">
+        <h3>Catering</h3>
+        <p>Perfect for events & offices.</p>
+        <button class="btn" onclick="openModal('Request a quote!')">Get Quote</button>
+    </div>
+    <div class="services-grid">
+        <h3>Events & Rentals</h3>
+        <p>Host your party here.</p>
+        <button class="btn" onclick="openModal('Book our venue!')">Book Event</button>
+    </div>
+    <div class="services-grid">
+        <h3>Loyalty Program</h3>
+        <p>Earn points on every purchase.</p>
+        <button class="btn" onclick="openModal('Sign up free!')">Join Loyalty</button>
+    </div>
+    <div class="services-grid">
+        <h3>Merch Store</h3>
+        <p>Mugs, shirts & more.</p>
+        <button class="btn" onclick="openModal('Shop our gear!')">Shop Merch</button>
+    </div>
+    <div class="services-grid">
+        <h3>Gift Cards</h3>
+        <p>The perfect coffee gift.</p>
+        <button class="btn" onclick="openModal('Buy digital gift card!')">Buy Gift Card</button>
+    </div>
+ </section>
+ 
+ <section id="Menu">
+        <h2>Our Menu</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div class="container">
+            <h3>Espresso</h3>
+            <p>$3.50</p>
+            <input type="number" id="esp-qty" min="1" max="10" value="1" style="width: 60px; padding: 0.5rem; border-radius: 10px; border: 1px solid #ddd; margin: 0.5rem 0;">
+            <button class="btn" onclick="addToCart('Espresso', 3.50)">Add to Cart</button>
+        </div>
+        <div class="container">
+            <h3>Latte</h3>
+            <p>$5.00</p>
+            <input type="number" id="lat-qty" min="1" max="10" value="1" style="width: 60px; padding: 0.5rem; border-radius: 10px; border: 1px solid #ddd; margin: 0.5rem 0;">
+            <button class="btn" onclick="addToCart('Latte', 5.00)">Add to Cart</button>
+        </div>
+        <div class="container">
+            <h3>Cappuccino</h3>
+            <p>$4.50</p>
+            <input type="number" id="cap-qty" min="1" max="10" value="1" style="width: 60px; padding: 0.5rem; border-radius: 10px; border: 1px solid #ddd; margin: 0.5rem 0;">
+            <button class="btn" onclick="addToCart('Cappuccino', 4.50)">Add to Cart</button>
+        </div>
+ </div>
+ </section>
+<div id="cart-summary" style="margin-top: 2rem; font-size: 1.2rem; font-weight: bold;"></div>
+<button class="btn" onclick="checkout()" style="margin-top: 1rem;">Checkout</button>
+
+    <script>/* JS in later stages */</script>
+</body>
+</html>
